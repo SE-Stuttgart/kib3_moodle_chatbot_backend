@@ -173,7 +173,7 @@ class SimpleWebSocket(tornado.websocket.WebSocketHandler):
                 courseid = int(data['courseid'])
                 if topic == 'start_dialog':
                     # Set webservice token for the POLICY state
-                    booksearchtoken = data['booksearchtoken']
+                    booksearchtoken = data.get('booksearchtoken') or data.get('slidefindertoken')
                     wsuserid = data['wsuserid']
                     moodle_timestamp = int(data['timestamp'])
                     time_diff_chatbot_moodle = moodle_timestamp - int(time.time()) # add this constant difference to chatbot time to get moodle server time
